@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - Skill Academy India</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../index.html">
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Additional styles specific to courses page */
+        .courses-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .courses-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .courses-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .courses-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Sidebar Filters */
+        .filters-sidebar {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .filter-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .filter-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-section h4 i {
+            color: var(--primary-color);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: color 0.3s;
+        }
+        
+        .filter-option:hover {
+            color: var(--primary-color);
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+        
+        .filter-option .count {
+            margin-left: auto;
+            font-size: 0.875rem;
+            color: var(--gray-color);
+        }
+        
+        /* Price Range Slider */
+        .price-range {
+            padding: 0.5rem 0;
+        }
+        
+        .price-range input[type="range"] {
+            width: 100%;
+            margin: 0.5rem 0;
+            accent-color: var(--primary-color);
+        }
+        
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .price-values span {
+            background: var(--light-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Rating Filter */
+        .rating-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .rating-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+        
+        .rating-option .stars {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+        
+        .rating-option:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Active Filters */
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 0.5rem;
+        }
+        
+        .filter-tag {
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-tag i {
+            cursor: pointer;
+            color: var(--danger-color);
+            font-size: 0.75rem;
+        }
+        
+        .filter-tag i:hover {
+            color: #dc2626;
+        }
+        
+        .clear-all {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .clear-all:hover {
+            text-decoration: underline;
+        }
+        
+        /* Course Grid Header */
+        .courses-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .results-count {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .results-count strong {
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        .sort-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .sort-dropdown label {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .sort-dropdown select {
+            padding: 0.5rem 2rem 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 0.75rem center;
+            appearance: none;
+        }
+        
+        .sort-dropdown select:focus {
+            border-color: var(--primary-color);
+        }
+        
+        /* Course Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Course Card */
+        .course-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .course-badge.bestseller {
+            background: #f97316;
+        }
+        
+        .course-badge.hot {
+            background: #ef4444;
+        }
+        
+        .course-badge.new {
+            background: #10b981;
+        }
+        
+        .course-image {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+        
+        .course-image .preview-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+        
+        .course-card:hover .preview-btn {
+            opacity: 1;
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--dark-color);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .course-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .course-title a:hover {
+            color: var(--primary-color);
+        }
+        
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--gray-color);
+        }
+        
+        .course-instructor img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .course-instructor span {
+            font-weight: 500;
+        }
+        
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 0.875rem;
+            display: flex;
+            gap: 0.1rem;
+        }
+        
+        .rating-number {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .review-count {
+            color: var(--gray-color);
+            font-size: 0.875rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-color);
+        }
+        
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .course-meta i {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+        }
+        
+        .course-price-section {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .course-price {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray-color);
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 0.2rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .course-footer {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .course-footer .btn {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .no-results h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .no-results p {
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .pagination .btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pagination-dots {
+            color: var(--gray-color);
+            padding: 0 0.5rem;
+        }
+        
+        /* Mobile Filters Toggle */
+        .filter-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .filter-toggle:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .courses-layout {
+                grid-template-columns: 240px 1fr;
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .courses-header {
+                padding: 5rem 0 2rem;
+            }
+            
+            .courses-header h1 {
+                font-size: 2rem;
+            }
+            
+            .courses-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 300px;
+                height: 100vh;
+                z-index: 1000;
+                border-radius: 0;
+                overflow-y: auto;
+                transition: left 0.3s;
+                margin: 0;
+                box-shadow: var(--shadow-xl);
+            }
+            
+            .filters-sidebar.active {
+                left: 0;
+            }
+            
+            .filter-toggle {
+                display: flex;
+            }
+            
+            .courses-header-bar {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .sort-dropdown {
+                width: 100%;
+            }
+            
+            .sort-dropdown select {
+                width: 100%;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .courses-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .courses-header p {
+                font-size: 1rem;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Skill<span>Academy</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link active">Courses</a>
+                <a href="/#categories" class="nav-link">Categories</a>
+                <a href="/#instructors" class="nav-link">Instructors</a>
+                <a href="/#about" class="nav-link">About</a>
+                
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <img src="https://via.placeholder.com/40" alt="Profile" id="profileImage">
+                        <span id="userNameDisplay"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="my-learning.html"><i class="fas fa-play-circle"></i> My Learning</a>
+                        <a href="certificates.html"><i class="fas fa-certificate"></i> Certificates</a>
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="courses-header">
+        <div class="container">
+            <h1>Explore Our Courses</h1>
+            <p>Discover 500+ courses taught by industry experts. Learn at your own pace and earn certificates.</p>
+            
+            <!-- Search Bar -->
+            <div class="search-box" style="max-width: 600px; margin: 2rem auto 0;">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for courses (e.g., Web Development, Python, Data Science)" value="">
+                <button class="btn btn-primary" onclick="searchCourses()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Mobile Filter Toggle -->
+        <button class="filter-toggle" onclick="toggleFilters()">
+            <i class="fas fa-sliders-h"></i>
+        </button>
+
+        <div class="courses-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.2rem;">Filters</h3>
+                    <span class="clear-all" onclick="clearAllFilters()">Clear All</span>
+                </div>
+                
+                <!-- Active Filters -->
+                <div id="activeFilters" class="active-filters" style="display: none;"></div>
+                
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-tags"></i> Categories</h4>
+                    <div id="categoryFilters">
+                        <!-- Categories will be loaded here -->
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Programming"> Programming
+                            <span class="count">45</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Web Development"> Web Development
+                            <span class="count">38</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Data Science"> Data Science
+                            <span class="count">32</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Machine Learning"> Machine Learning
+                            <span class="count">28</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Digital Marketing"> Digital Marketing
+                            <span class="count">25</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="category" value="Graphic Design"> Graphic Design
+                            <span class="count">22</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-level-up-alt"></i> Level</h4>
+                    <div id="levelFilters">
+                        <div class="filter-option">
+                            <input type="checkbox" name="level" value="Beginner"> Beginner
+                            <span class="count">120</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="level" value="Intermediate"> Intermediate
+                            <span class="count">85</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="level" value="Advanced"> Advanced
+                            <span class="count">45</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="level" value="All Levels"> All Levels
+                            <span class="count">250</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Language Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-language"></i> Language</h4>
+                    <div id="languageFilters">
+                        <div class="filter-option">
+                            <input type="checkbox" name="language" value="English"> English
+                            <span class="count">350</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="language" value="Hindi"> Hindi
+                            <span class="count">120</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="language" value="Tamil"> Tamil
+                            <span class="count">45</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" name="language" value="Telugu"> Telugu
+                            <span class="count">38</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Range Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-rupee-sign"></i> Price Range</h4>
+                    <div class="price-range">
+                        <input type="range" id="priceMin" min="0" max="20000" step="500" value="0" onchange="updatePriceRange()">
+                        <input type="range" id="priceMax" min="0" max="20000" step="500" value="20000" onchange="updatePriceRange()">
+                        <div class="price-values">
+                            <span>₹<span id="minPriceValue">0</span></span>
+                            <span>₹<span id="maxPriceValue">20000</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rating Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-star"></i> Rating</h4>
+                    <div class="rating-filter">
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="4.5" onchange="applyFilter()">
+                            <span class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </span>
+                            4.5 & above
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="4.0" onchange="applyFilter()">
+                            <span class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </span>
+                            4.0 & above
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="3.5" onchange="applyFilter()">
+                            <span class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </span>
+                            3.5 & above
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Duration Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-clock"></i> Duration</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" name="duration" value="0-10"> 0-10 hours
+                        <span class="count">45</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="duration" value="10-20"> 10-20 hours
+                        <span class="count">82</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="duration" value="20-40"> 20-40 hours
+                        <span class="count">120</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="duration" value="40+"> 40+ hours
+                        <span class="count">95</span>
+                    </div>
+                </div>
+                
+                <!-- Features Filter -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-gem"></i> Features</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" name="feature" value="certificate"> Certificate Included
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="feature" value="assignments"> Assignments
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="feature" value="projects"> Projects
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="feature" value="lifetime"> Lifetime Access
+                    </div>
+                </div>
+                
+                <!-- Apply Filters Button (Mobile) -->
+                <button class="btn btn-primary btn-block" style="display: none; margin-top: 1rem;" onclick="toggleFilters()">
+                    Apply Filters
+                </button>
+            </aside>
+            
+            <!-- Courses Section -->
+            <section class="courses-section">
+                <!-- Header Bar -->
+                <div class="courses-header-bar">
+                    <div class="results-count">
+                        <strong id="totalCourses">500+</strong> courses found
+                    </div>
+                    
+                    <div class="sort-dropdown">
+                        <label for="sortBy">Sort by:</label>
+                        <select id="sortBy" onchange="sortCourses()">
+                            <option value="popularity">Most Popular</option>
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading courses...</p>
+                </div>
+                
+                <!-- Courses Grid -->
+                <div id="coursesGrid" class="courses-grid">
+                    <!-- Courses will be loaded here -->
+                    
+                    <!-- Sample Course Card 1 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge bestseller">Bestseller</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(1)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=1">Complete Web Development Bootcamp 2024</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor">
+                                <span>Amit Sharma</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-number">4.8</span>
+                                <span class="review-count">(15.2K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 45 hours</span>
+                                <span><i class="far fa-file-video"></i> 320 lectures</span>
+                                <span><i class="fas fa-users"></i> 45.2K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹1,999</span>
+                                    <span class="original-price">₹3,999</span>
+                                    <span class="discount-badge">69% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(1)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(1)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 2 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge hot">Hot</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(2)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=2">Data Science Mastery: Python, ML & AI</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor">
+                                <span>Priya Patel</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-number">4.9</span>
+                                <span class="review-count">(8.7K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 60 hours</span>
+                                <span><i class="far fa-file-video"></i> 450 lectures</span>
+                                <span><i class="fas fa-users"></i> 21.3K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹1,999</span>
+                                    <span class="original-price">₹5,999</span>
+                                    <span class="discount-badge">68% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(2)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(2)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 3 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge new">New</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(3)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=3">Digital Marketing Pro: SEO, Social Media & Analytics</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Instructor">
+                                <span>Rahul Verma</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-number">4.7</span>
+                                <span class="review-count">(6.2K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 35 hours</span>
+                                <span><i class="far fa-file-video"></i> 280 lectures</span>
+                                <span><i class="fas fa-users"></i> 18.7K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹2,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                    <span class="discount-badge">66% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(3)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(3)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 4 -->
+                    <div class="course-card fade-in">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(4)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=4">UI/UX Design Masterclass: Figma & Adobe XD</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Instructor">
+                                <span>Neha Gupta</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-number">4.8</span>
+                                <span class="review-count">(4.3K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 40 hours</span>
+                                <span><i class="far fa-file-video"></i> 310 lectures</span>
+                                <span><i class="fas fa-users"></i> 12.3K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹1,499</span>
+                                    <span class="original-price">₹3,999</span>
+                                    <span class="discount-badge">65% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(4)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(4)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 5 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge bestseller">Bestseller</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(5)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=5">Cloud Computing with AWS & Azure</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Instructor">
+                                <span>Vikram Singh</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-number">4.9</span>
+                                <span class="review-count">(3.2K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 55 hours</span>
+                                <span><i class="far fa-file-video"></i> 420 lectures</span>
+                                <span><i class="fas fa-users"></i> 9.8K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹2,999</span>
+                                    <span class="original-price">₹5,999</span>
+                                    <span class="discount-badge">70% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(5)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(5)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 6 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge hot">Hot</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(6)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=6">Mobile App Development: Flutter & React Native</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Instructor">
+                                <span>Anjali Desai</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-number">4.7</span>
+                                <span class="review-count">(2.8K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 48 hours</span>
+                                <span><i class="far fa-file-video"></i> 360 lectures</span>
+                                <span><i class="fas fa-users"></i> 7.6K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,499</span>
+                                    <span class="original-price">₹12,999</span>
+                                    <span class="discount-badge">65% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(6)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(6)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 7 -->
+                    <div class="course-card fade-in">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(7)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=7">Business Management & Leadership Skills</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Instructor">
+                                <span>Rajesh Kumar</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-number">4.5</span>
+                                <span class="review-count">(1.5K reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 30 hours</span>
+                                <span><i class="far fa-file-video"></i> 240 lectures</span>
+                                <span><i class="fas fa-users"></i> 5.2K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹2,499</span>
+                                    <span class="original-price">₹6,999</span>
+                                    <span class="discount-badge">64% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(7)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(7)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Course Card 8 -->
+                    <div class="course-card fade-in">
+                        <span class="course-badge new">New</span>
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Course">
+                            <div class="preview-btn" onclick="previewCourse(8)">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">
+                                <a href="course-detail.html?id=8">Cyber Security Fundamentals</a>
+                            </h3>
+                            <div class="course-instructor">
+                                <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Instructor">
+                                <span>Suresh Reddy</span>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-number">4.8</span>
+                                <span class="review-count">(950 reviews)</span>
+                            </div>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 25 hours</span>
+                                <span><i class="far fa-file-video"></i> 200 lectures</span>
+                                <span><i class="fas fa-users"></i> 3.8K students</span>
+                            </div>
+                            <div class="course-price-section">
+                                <div class="course-price">
+                                    <span class="current-price">₹3,299</span>
+                                    <span class="original-price">₹8,999</span>
+                                    <span class="discount-badge">63% OFF</span>
+                                </div>
+                            </div>
+                            <div class="course-footer">
+                                <button class="btn btn-primary btn-small" onclick="enrollCourse(8)">Enroll Now</button>
+                                <button class="btn btn-outline btn-small" onclick="addToWishlist(8)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- No Results -->
+                <div id="noResults" class="no-results" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No courses found</h3>
+                    <p>Try adjusting your filters or search criteria</p>
+                    <button class="btn btn-primary" onclick="clearAllFilters()">Clear All Filters</button>
+                </div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="pagination">
+                    <button class="btn btn-outline btn-small" onclick="changePage(1)" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary btn-small">1</button>
+                    <button class="btn btn-outline btn-small" onclick="changePage(2)">2</button>
+                    <button class="btn btn-outline btn-small" onclick="changePage(3)">3</button>
+                    <span class="pagination-dots">...</span>
+                    <button class="btn btn-outline btn-small" onclick="changePage(10)">10</button>
+                    <button class="btn btn-outline btn-small" onclick="changePage(2)">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skill Academy India</h3>
+                    <p>India's fastest growing online learning platform. Empowering learners with industry-relevant skills.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Contact</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Categories</h4>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Programming</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Data Science</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Web Development</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Digital Marketing</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Graphic Design</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> support@skillacademy.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka, India</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 6PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skill Academy India. All rights reserved. Made with <i class="fas fa-heart" style="color: #ff4d4d;"></i> in India</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-credit-card"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/courses.js"></script>
+    
+    <script>
+        // Courses page specific functions
+        function toggleFilters() {
+            const sidebar = document.getElementById('filtersSidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        function updatePriceRange() {
+            const min = document.getElementById('priceMin').value;
+            const max = document.getElementById('priceMax').value;
+            
+            if (parseInt(min) > parseInt(max)) {
+                document.getElementById('priceMin').value = max;
+                document.getElementById('priceMax').value = min;
+            }
+            
+            document.getElementById('minPriceValue').textContent = document.getElementById('priceMin').value;
+            document.getElementById('maxPriceValue').textContent = document.getElementById('priceMax').value;
+        }
+        
+        function searchCourses() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('search', searchTerm);
+            urlParams.set('page', '1');
+            window.location.search = urlParams.toString();
+        }
+        
+        function applyFilter() {
+            const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            const selectedLevels = Array.from(document.querySelectorAll('input[name="level"]:checked')).map(cb => cb.value);
+            const selectedLanguages = Array.from(document.querySelectorAll('input[name="language"]:checked')).map(cb => cb.value);
+            const rating = document.querySelector('input[name="rating"]:checked')?.value;
+            const minPrice = document.getElementById('priceMin').value;
+            const maxPrice = document.getElementById('priceMax').value;
+            
+            const params = new URLSearchParams();
+            
+            if (selectedCategories.length) params.append('category', selectedCategories.join(','));
+            if (selectedLevels.length) params.append('level', selectedLevels.join(','));
+            if (selectedLanguages.length) params.append('language', selectedLanguages.join(','));
+            if (rating) params.append('rating', rating);
+            if (minPrice !== '0') params.append('minPrice', minPrice);
+            if (maxPrice !== '20000') params.append('maxPrice', maxPrice);
+            
+            params.append('page', '1');
+            
+            window.location.search = params.toString();
+        }
+        
+        function sortCourses() {
+            const sortBy = document.getElementById('sortBy').value;
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('sort', sortBy);
+            urlParams.set('page', '1');
+            window.location.search = urlParams.toString();
+        }
+        
+        function clearAllFilters() {
+            window.location.search = '';
+        }
+        
+        function changePage(page) {
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('page', page);
+            window.location.search = urlParams.toString();
+        }
+        
+        function removeFilter(filterName) {
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.delete(filterName);
+            urlParams.set('page', '1');
+            window.location.search = urlParams.toString();
+        }
+        
+        function previewCourse(courseId) {
+            // Open course preview modal
+            console.log('Preview course:', courseId);
+        }
+        
+        function enrollCourse(courseId) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                return;
+            }
+            window.location.href = `checkout.html?course=${courseId}`;
+        }
+        
+        function addToWishlist(courseId) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                return;
+            }
+            // Add to wishlist logic
+            showNotification('Course added to wishlist', 'success');
+        }
+        
+        // Initialize page with URL parameters
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Set search input
+            const searchTerm = urlParams.get('search');
+            if (searchTerm) {
+                document.getElementById('searchInput').value = searchTerm;
+            }
+            
+            // Set category checkboxes
+            const categories = urlParams.get('category')?.split(',') || [];
+            categories.forEach(cat => {
+                const checkbox = document.querySelector(`input[name="category"][value="${cat}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+            
+            // Set level checkboxes
+            const levels = urlParams.get('level')?.split(',') || [];
+            levels.forEach(level => {
+                const checkbox = document.querySelector(`input[name="level"][value="${level}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+            
+            // Set language checkboxes
+            const languages = urlParams.get('language')?.split(',') || [];
+            languages.forEach(lang => {
+                const checkbox = document.querySelector(`input[name="language"][value="${lang}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+            
+            // Set rating radio
+            const rating = urlParams.get('rating');
+            if (rating) {
+                const radio = document.querySelector(`input[name="rating"][value="${rating}"]`);
+                if (radio) radio.checked = true;
+            }
+            
+            // Set price range
+            const minPrice = urlParams.get('minPrice');
+            const maxPrice = urlParams.get('maxPrice');
+            if (minPrice) {
+                document.getElementById('priceMin').value = minPrice;
+                document.getElementById('minPriceValue').textContent = minPrice;
+            }
+            if (maxPrice) {
+                document.getElementById('priceMax').value = maxPrice;
+                document.getElementById('maxPriceValue').textContent = maxPrice;
+            }
+            
+            // Set sort dropdown
+            const sort = urlParams.get('sort');
+            if (sort) {
+                document.getElementById('sortBy').value = sort;
+            }
+        });
+    </script>
+    <script src="../js/course-detail.js"></script>
+
+    <p>Redirecting to <a href="/pages/courses.html">courses page</a>...</p>
+</body>
+</html>

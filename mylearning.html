@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning - Skill Academy India</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="./dashboard.html">
+    <link rel="stylesheet" href="../index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .learning-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .learning-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .learning-header p {
+            opacity: 0.9;
+        }
+        
+        .learning-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: #4f46e5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .stat-card .label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .course-card-content {
+            display: flex;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .course-image {
+            width: 200px;
+            height: 120px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .course-info {
+            flex: 1;
+        }
+        
+        .course-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-info h3 a {
+            color: #1f2937;
+            text-decoration: none;
+        }
+        
+        .course-info h3 a:hover {
+            color: #4f46e5;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+            flex-wrap: wrap;
+        }
+        
+        .progress-section {
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #818cf8);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .course-card-content {
+                flex-direction: column;
+            }
+            
+            .course-image {
+                width: 100%;
+                height: 180px;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            border-color: #4f46e5;
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be added here -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Skill<span>Academy</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/courses.html" class="nav-link">Courses</a>
+                <a href="/pages/my-learning.html" class="nav-link active">My Learning</a>
+                <a href="/pages/dashboard.html" class="nav-link">Dashboard</a>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <img src="https://ui-avatars.com/api/?background=4f46e5&color=fff&size=40" alt="Profile" id="profileImage">
+                        <span id="userNameDisplay"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="/pages/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="/pages/my-learning.html"><i class="fas fa-play-circle"></i> My Learning</a>
+                        <a href="/pages/certificates.html"><i class="fas fa-certificate"></i> Certificates</a>
+                        <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="learning-header">
+        <div class="container">
+            <h1>My Learning Journey</h1>
+            <p>Track your progress and continue where you left off</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Learning Stats -->
+        <div class="learning-stats">
+            <div class="stat-card">
+                <i class="fas fa-book-open"></i>
+                <div class="value" id="totalCourses">0</div>
+                <div class="label">Enrolled Courses</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="value" id="completedCourses">0</div>
+                <div class="label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <div class="value" id="streakDays">0</div>
+                <div class="label">Day Streak</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="value" id="hoursSpent">0</div>
+                <div class="label">Hours Spent</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCourses('all')">All Courses</button>
+            <button class="filter-btn" onclick="filterCourses('in-progress')">In Progress</button>
+            <button class="filter-btn" onclick="filterCourses('completed')">Completed</button>
+        </div>
+
+        <!-- Courses List -->
+        <div id="coursesList">
+            <!-- Courses will be loaded here -->
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading your courses...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Sample enrolled courses data
+        const enrolledCourses = [
+            {
+                id: 1,
+                title: 'Complete Web Development Bootcamp',
+                instructor: 'Amit Sharma',
+                thumbnail: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                progress: 65,
+                totalLectures: 320,
+                completedLectures: 208,
+                lastAccessed: '2 hours ago',
+                status: 'in-progress'
+            },
+            {
+                id: 2,
+                title: 'Data Science Mastery: Python, ML & AI',
+                instructor: 'Priya Patel',
+                thumbnail: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                progress: 30,
+                totalLectures: 450,
+                completedLectures: 135,
+                lastAccessed: 'Yesterday',
+                status: 'in-progress'
+            },
+            {
+                id: 3,
+                title: 'Digital Marketing Pro',
+                instructor: 'Rahul Verma',
+                thumbnail: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                progress: 100,
+                totalLectures: 280,
+                completedLectures: 280,
+                lastAccessed: 'Last week',
+                status: 'completed',
+                certificateIssued: true
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function loadLearningPage() {
+            updateStats();
+            renderCourses();
+        }
+
+        function updateStats() {
+            const total = enrolledCourses.length;
+            const completed = enrolledCourses.filter(c => c.status === 'completed').length;
+            const totalHours = enrolledCourses.reduce((sum, c) => sum + (c.progress / 100 * 50), 0);
+            
+            document.getElementById('totalCourses').textContent = total;
+            document.getElementById('completedCourses').textContent = completed;
+            document.getElementById('streakDays').textContent = localStorage.getItem('streak') || 7;
+            document.getElementById('hoursSpent').textContent = Math.floor(totalHours);
+        }
+
+        function renderCourses() {
+            const container = document.getElementById('coursesList');
+            let filteredCourses = enrolledCourses;
+            
+            if (currentFilter === 'in-progress') {
+                filteredCourses = enrolledCourses.filter(c => c.status === 'in-progress');
+            } else if (currentFilter === 'completed') {
+                filteredCourses = enrolledCourses.filter(c => c.status === 'completed');
+            }
+            
+            if (filteredCourses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <h3>No courses found</h3>
+                        <p>Start learning by enrolling in a course</p>
+                        <a href="/pages/courses.html" class="btn btn-primary">Browse Courses</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-card-content">
+                        <div class="course-image">
+                            <img src="${course.thumbnail}" alt="${course.title}">
+                        </div>
+                        <div class="course-info">
+                            <h3><a href="/pages/course-player.html?id=${course.id}">${course.title}</a></h3>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user"></i> ${course.instructor}</span>
+                                <span><i class="fas fa-clock"></i> Last accessed: ${course.lastAccessed}</span>
+                                <span><i class="fas fa-film"></i> ${course.completedLectures}/${course.totalLectures} lectures</span>
+                            </div>
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${course.progress}%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>${course.progress}% Complete</span>
+                                    ${course.progress === 100 ? '<span class="text-success"><i class="fas fa-check-circle"></i> Completed!</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn btn-primary btn-small" onclick="continueLearning(${course.id})">
+                                    ${course.progress === 100 ? 'Review Course' : 'Continue Learning'}
+                                </button>
+                                ${course.progress === 100 && !course.certificateIssued ? `
+                                    <button class="btn btn-success btn-small" onclick="getCertificate(${course.id})">
+                                        <i class="fas fa-certificate"></i> Get Certificate
+                                    </button>
+                                ` : ''}
+                                ${course.progress === 100 && course.certificateIssued ? `
+                                    <button class="btn btn-outline btn-small" onclick="viewCertificate(${course.id})">
+                                        <i class="fas fa-certificate"></i> View Certificate
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCourses(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(filter.replace('-', ' '))) {
+                    btn.classList.add('active');
+                }
+            });
+            renderCourses();
+        }
+
+        function continueLearning(courseId) {
+            window.location.href = `/pages/course-player.html?id=${courseId}`;
+        }
+
+        function getCertificate(courseId) {
+            showNotification('Certificate generated successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '/pages/certificates.html';
+            }, 1500);
+        }
+
+        function viewCertificate(courseId) {
+            window.location.href = '/pages/certificates.html';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLearningPage();
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

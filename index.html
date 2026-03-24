@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Academy India - Learn Skills, Earn Certificates</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional Home Page Styles */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: cover;
+            animation: wave 20s linear infinite;
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border-color: #4f46e5;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 4px solid #4f46e5;
+            padding: 4px;
+        }
+        
+        .rating {
+            color: #fbbf24;
+            margin: 1rem 0;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+            border-radius: 2rem;
+            margin: 4rem 0;
+            padding: 4rem;
+            text-align: center;
+        }
+        
+        .popular-courses-slider {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+        }
+        
+        .popular-courses-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .popular-courses-slider::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .popular-courses-slider::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+        
+        .course-card {
+            min-width: 320px;
+            flex-shrink: 0;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+            
+            .course-card {
+                min-width: 280px;
+            }
+        }
+        
+        .trusted-brands {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            opacity: 0.7;
+        }
+        
+        .trusted-brands i {
+            font-size: 3rem;
+            transition: all 0.3s;
+        }
+        
+        .trusted-brands i:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 1rem 2rem;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Skill<span>Academy</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/pages/courses.html" class="nav-link">Courses</a>
+                <a href="/pages/my-learning.html" class="nav-link">My Learning</a>
+                <a href="/pages/dashboard.html" class="nav-link">Dashboard</a>
+                
+                <div class="auth-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <img src="https://ui-avatars.com/api/?background=4f46e5&color=fff&size=40" alt="Profile" id="profileImage">
+                        <span id="userNameDisplay"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="/pages/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="/pages/my-learning.html"><i class="fas fa-play-circle"></i> My Learning</a>
+                        <a href="/pages/certificates.html"><i class="fas fa-certificate"></i> Certificates</a>
+                        <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="container">
+                <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div>
+                        <span class="badge" style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 30px; display: inline-block; margin-bottom: 1rem;">
+                            <i class="fas fa-rocket"></i> India's Fastest Growing Platform
+                        </span>
+                        <h1>Learn Skills That Matter in <span class="highlight">India</span></h1>
+                        <p style="font-size: 1.2rem; margin: 1.5rem 0;">Join 10 lakh+ learners and master in-demand skills with industry experts. Get certified and boost your career.</p>
+                        
+                        <div class="search-box" style="background: white; border-radius: 50px; padding: 0.5rem; display: flex; gap: 0.5rem;">
+                            <i class="fas fa-search" style="color: #6b7280; margin-left: 1rem;"></i>
+                            <input type="text" id="homeSearchInput" placeholder="What do you want to learn? (e.g., Web Development, Python)" style="flex: 1; border: none; outline: none;">
+                            <button class="btn btn-primary" onclick="searchHomeCourses()" style="border-radius: 50px;">Search</button>
+                        </div>
+                        
+                        <div class="trusted-brands" style="margin-top: 2rem;">
+                            <p style="opacity: 0.8;">Trusted by students from:</p>
+                            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                                <i class="fab fa-google"></i>
+                                <i class="fab fa-microsoft"></i>
+                                <i class="fab fa-amazon"></i>
+                                <i class="fab fa-facebook"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-icon" style="text-align: center;">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4176/4176829.png" alt="Learning" style="max-width: 100%; width: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center;">
+                <div>
+                    <div class="stat-number">10L+</div>
+                    <div>Active Students</div>
+                </div>
+                <div>
+                    <div class="stat-number">500+</div>
+                    <div>Expert Courses</div>
+                </div>
+                <div>
+                    <div class="stat-number">100+</div>
+                    <div>Industry Experts</div>
+                </div>
+                <div>
+                    <div class="stat-number">50K+</div>
+                    <div>Certificates Issued</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" style="background: white; padding: 5rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Why Choose Skill Academy?</h2>
+                <p style="color: #6b7280; max-width: 600px; margin: 0 auto;">Learn from the best, at your own pace, and earn recognized certificates</p>
+            </div>
+            
+            <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Affordable Pricing</h3>
+                    <p style="color: #6b7280;">Courses starting from just ₹499. EMI options available. Get quality education at budget-friendly prices.</p>
+                    <span class="badge" style="background: #10b98120; color: #10b981;">Save up to 80%</span>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Industry Certificates</h3>
+                    <p style="color: #6b7280;">Get recognized certificates to boost your resume. Share on LinkedIn and showcase your skills.</p>
+                    <span class="badge" style="background: #4f46e520; color: #4f46e5;">Verified by Industry</span>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Real-World Projects</h3>
+                    <p style="color: #6b7280;">Practice with real-world projects and assignments. Build a portfolio that stands out.</p>
+                    <span class="badge" style="background: #f59e0b20; color: #f59e0b;">Hands-on Learning</span>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track Your Progress</h3>
+                    <p style="color: #6b7280;">Monitor your daily progress and maintain streaks. Stay motivated with achievements.</p>
+                    <span class="badge" style="background: #ef444420; color: #ef4444;">Daily Streaks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="categories-section" style="background: #f9fafb; padding: 5rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Popular Categories</h2>
+                <p style="color: #6b7280;">Explore the most in-demand skills in India</p>
+            </div>
+            
+            <div class="category-grid" id="categoryGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="courses-section" style="padding: 5rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Featured Courses</h2>
+                <p style="color: #6b7280;">Hand-picked courses by our experts</p>
+            </div>
+            
+            <div class="popular-courses-slider" id="featuredCourses">
+                <!-- Courses will be loaded dynamically -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="/pages/courses.html" class="btn btn-primary btn-large">
+                    Browse All Courses <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" style="background: #f9fafb; padding: 5rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">What Our Students Say</h2>
+                <p style="color: #6b7280;">Join 10 lakh+ happy learners who transformed their careers</p>
+            </div>
+            
+            <div class="testimonial-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Student" class="testimonial-avatar">
+                    <h4>Priya Sharma</h4>
+                    <p style="color: #6b7280;">Software Engineer at TCS</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic;">"The Web Development course helped me get my dream job. The projects were practical and the instructor was amazing!"</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-quote-right" style="color: #4f46e5; opacity: 0.5;"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student" class="testimonial-avatar">
+                    <h4>Rahul Verma</h4>
+                    <p style="color: #6b7280;">Data Analyst at Amazon</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p style="font-style: italic;">"Got a 40% salary hike after completing the Data Science course. Worth every rupee!"</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-quote-right" style="color: #4f46e5; opacity: 0.5;"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Student" class="testimonial-avatar">
+                    <h4>Anjali Patel</h4>
+                    <p style="color: #6b7280;">Freelance Designer</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic;">"Started my own design agency after completing the UI/UX course. Best decision ever!"</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fas fa-quote-right" style="color: #4f46e5; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Instructors -->
+    <section class="instructors-section" style="padding: 5rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Learn From Industry Experts</h2>
+                <p style="color: #6b7280;">Our instructors are practitioners from top companies</p>
+            </div>
+            
+            <div class="instructor-grid" id="instructorGrid">
+                <!-- Instructors will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0; border-radius: 0;">
+        <div class="container">
+            <div style="text-align: center; color: white; padding: 3rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Start Learning?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Join thousands of Indian learners and transform your career today</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="/pages/register.html" class="btn btn-primary btn-large" style="background: white; color: #4f46e5;">Get Started for Free</a>
+                    <a href="/pages/courses.html" class="btn btn-outline btn-large" style="border-color: white; color: white;">Browse Courses</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section style="padding: 4rem 0; background: white;">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <i class="fas fa-envelope" style="font-size: 3rem; color: #4f46e5; margin-bottom: 1rem;"></i>
+                <h3>Subscribe to Our Newsletter</h3>
+                <p style="color: #6b7280; margin-bottom: 1.5rem;">Get the latest updates on new courses, special offers, and learning tips</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skill Academy India</h3>
+                    <p>India's fastest growing online learning platform. Empowering learners with industry-relevant skills.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Contact</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Categories</h4>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Programming</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Data Science</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Web Development</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Digital Marketing</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Graphic Design</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> support@skillacademy.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka, India</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 6PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Skill Academy India. All rights reserved. Made with <i class="fas fa-heart" style="color: #ff4d4d;"></i> in India</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-credit-card"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Load categories
+        function loadCategories() {
+            const categoryGrid = document.getElementById('categoryGrid');
+            if (!categoryGrid) return;
+            
+            const categories = [
+                { name: 'Programming', icon: 'fa-code', count: 45, color: '#4f46e5' },
+                { name: 'Web Development', icon: 'fa-globe', count: 38, color: '#f97316' },
+                { name: 'Data Science', icon: 'fa-chart-bar', count: 32, color: '#10b981' },
+                { name: 'Machine Learning', icon: 'fa-robot', count: 28, color: '#ef4444' },
+                { name: 'Digital Marketing', icon: 'fa-bullseye', count: 25, color: '#8b5cf6' },
+                { name: 'Graphic Design', icon: 'fa-paint-brush', count: 22, color: '#ec4899' }
+            ];
+            
+            categoryGrid.innerHTML = categories.map(category => `
+                <div class="category-card" onclick="filterByCategory('${category.name}')" style="border-top: 3px solid ${category.color}">
+                    <i class="fas ${category.icon}" style="color: ${category.color}"></i>
+                    <h3>${category.name}</h3>
+                    <p>${category.count} Courses</p>
+                </div>
+            `).join('');
+        }
+        
+        // Load featured courses
+        function loadFeaturedCourses() {
+            const container = document.getElementById('featuredCourses');
+            if (!container) return;
+            
+            const courses = [
+                {
+                    id: 1,
+                    title: 'Complete Web Development Bootcamp',
+                    instructor: 'Amit Sharma',
+                    rating: 4.8,
+                    price: 3999,
+                    originalPrice: 12999,
+                    level: 'Beginner',
+                    thumbnail: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    badge: 'Bestseller'
+                },
+                {
+                    id: 2,
+                    title: 'Data Science Mastery: Python, ML & AI',
+                    instructor: 'Priya Patel',
+                    rating: 4.9,
+                    price: 4999,
+                    originalPrice: 15999,
+                    level: 'Intermediate',
+                    thumbnail: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    badge: 'Hot'
+                },
+                {
+                    id: 3,
+                    title: 'Digital Marketing Pro',
+                    instructor: 'Rahul Verma',
+                    rating: 4.7,
+                    price: 2999,
+                    originalPrice: 8999,
+                    level: 'Beginner',
+                    thumbnail: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    badge: 'New'
+                },
+                {
+                    id: 4,
+                    title: 'UI/UX Design Masterclass',
+                    instructor: 'Neha Gupta',
+                    rating: 4.8,
+                    price: 3499,
+                    originalPrice: 9999,
+                    level: 'Intermediate',
+                    thumbnail: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    badge: 'Bestseller'
+                }
+            ];
+            
+            container.innerHTML = courses.map(course => `
+                <div class="course-card">
+                    <span class="course-badge ${course.badge.toLowerCase()}">${course.badge}</span>
+                    <div class="course-image">
+                        <img src="${course.thumbnail}" alt="${course.title}">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <div class="course-instructor">
+                            <span>By ${course.instructor}</span>
+                        </div>
+                        <div class="course-rating">
+                            <div class="stars">${generateStars(course.rating)}</div>
+                            <span class="rating-number">${course.rating}</span>
+                        </div>
+                        <div class="course-price">
+                            <span class="current-price">₹${course.price.toLocaleString()}</span>
+                            <span class="original-price">₹${course.originalPrice.toLocaleString()}</span>
+                            <span class="discount-badge">${Math.round((1 - course.price / course.originalPrice) * 100)}% OFF</span>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="enrollCourse(${course.id})">Enroll Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load instructors
+        function loadInstructors() {
+            const container = document.getElementById('instructorGrid');
+            if (!container) return;
+            
+            const instructors = [
+                {
+                    name: 'Dr. Amit Sharma',
+                    title: 'Senior Software Engineer at Google',
+                    image: 'https://randomuser.me/api/portraits/men/32.jpg',
+                    students: 45231,
+                    courses: 12,
+                    rating: 4.9
+                },
+                {
+                    name: 'Priya Patel',
+                    title: 'Data Scientist at Microsoft',
+                    image: 'https://randomuser.me/api/portraits/women/44.jpg',
+                    students: 21345,
+                    courses: 8,
+                    rating: 4.8
+                },
+                {
+                    name: 'Rahul Verma',
+                    title: 'Digital Marketing Head at Amazon',
+                    image: 'https://randomuser.me/api/portraits/men/46.jpg',
+                    students: 18765,
+                    courses: 6,
+                    rating: 4.7
+                },
+                {
+                    name: 'Neha Gupta',
+                    title: 'Lead UX Designer at Adobe',
+                    image: 'https://randomuser.me/api/portraits/women/68.jpg',
+                    students: 12345,
+                    courses: 5,
+                    rating: 4.9
+                }
+            ];
+            
+            container.innerHTML = instructors.map(instructor => `
+                <div class="instructor-card">
+                    <div class="instructor-image">
+                        <img src="${instructor.image}" alt="${instructor.name}">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>${instructor.name}</h3>
+                        <p>${instructor.title}</p>
+                        <div class="instructor-stats">
+                            <span><i class="fas fa-users"></i> ${(instructor.students / 1000).toFixed(1)}K students</span>
+                            <span><i class="fas fa-book"></i> ${instructor.courses} courses</span>
+                            <span><i class="fas fa-star" style="color: #ffc107;"></i> ${instructor.rating}</span>
+                        </div>
+                        <button class="btn btn-outline btn-small" onclick="viewInstructor(${instructor.name})">View Profile</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate stars
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star"></i>';
+            if (halfStar) stars += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = 0; i < 5 - fullStars - (halfStar ? 1 : 0); i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+        
+        // Search home courses
+        function searchHomeCourses() {
+            const searchTerm = document.getElementById('homeSearchInput').value;
+            if (searchTerm) {
+                window.location.href = `/pages/courses.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+        
+        // Subscribe to newsletter
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            showNotification(`Thanks for subscribing! We'll send updates to ${email}`, 'success');
+            event.target.reset();
+        }
+        
+        // Filter by category
+        function filterByCategory(category) {
+            window.location.href = `/pages/courses.html?category=${encodeURIComponent(category)}`;
+        }
+        
+        // View instructor
+        function viewInstructor(instructorName) {
+            window.location.href = `/pages/instructors.html?name=${encodeURIComponent(instructorName)}`;
+        }
+        
+        // Enroll in course
+        function enrollCourse(courseId) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/pages/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                return;
+            }
+            window.location.href = `/pages/checkout.html?course=${courseId}`;
+        }
+        
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            loadFeaturedCourses();
+            loadInstructors();
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

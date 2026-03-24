@@ -1,0 +1,48 @@
+skill-academy/
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── dashboard.css
+│   │   └── responsive.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── auth.js
+│   │   ├── courses.js
+│   │   ├── dashboard.js
+│   │   └── api.js
+│   ├── pages/
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   ├── dashboard.html
+│   │   ├── courses.html
+│   │   ├── course-detail.html
+│   │   ├── my-learning.html
+│   │   ├── assignments.html
+│   │   ├── certificates.html
+│   │   └── profile.html
+│   └── assets/
+│       ├── images/
+│       └── icons/
+├── backend/
+├── server.js
+├── package.json
+├── .env
+├── models/
+│   ├── User.js
+│   ├── Course.js
+│   ├── Assignment.js
+│   ├── Progress.js
+│   ├── Certificate.js
+│   └── Order.js
+├── routes/
+│   ├── auth.js
+│   ├── courses.js
+│   ├── assignments.js
+│   ├── progress.js
+│   ├── certificates.js
+│   └── users.js
+├── middleware/
+│   └── auth.js
+└── utils/
+    └── database.js

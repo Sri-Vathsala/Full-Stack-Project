@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Skill Academy India</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: #4f46e5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #eef2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+        }
+        
+        .activity-details {
+            flex: 1;
+        }
+        
+        .activity-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-details p {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+        
+        .activity-time {
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+        
+        .streak-card {
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+            color: white;
+        }
+        
+        .streak-card .streak-number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Skill<span>Academy</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/courses.html" class="nav-link">Courses</a>
+                <a href="/pages/my-learning.html" class="nav-link">My Learning</a>
+                <a href="/pages/dashboard.html" class="nav-link active">Dashboard</a>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <img src="https://ui-avatars.com/api/?background=4f46e5&color=fff&size=40" alt="Profile" id="profileImage">
+                        <span id="userNameDisplay"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="/pages/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="/pages/my-learning.html"><i class="fas fa-play-circle"></i> My Learning</a>
+                        <a href="/pages/certificates.html"><i class="fas fa-certificate"></i> Certificates</a>
+                        <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard" style="padding-top: 80px; background: #f9fafb; min-height: 100vh;">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;">
+                <h1 style="margin-bottom: 0.5rem;">Welcome back, <span id="userName">Student</span>! 👋</h1>
+                <p>Your learning journey continues. Keep up the great work!</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-book-open"></i>
+                    <div class="value" id="totalEnrolled">0</div>
+                    <div>Enrolled Courses</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="value" id="totalCompleted">0</div>
+                    <div>Completed</div>
+                </div>
+                <div class="stat-card streak-card">
+                    <i class="fas fa-fire"></i>
+                    <div class="streak-number" id="streakCount">0</div>
+                    <div>Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-certificate"></i>
+                    <div class="value" id="certificateCount">0</div>
+                    <div>Certificates</div>
+                </div>
+            </div>
+
+            <!-- Weekly Progress and Recent Activity -->
+            <div class="dashboard-grid">
+                <!-- Weekly Progress Chart -->
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line" style="color: #4f46e5;"></i> Weekly Progress</h3>
+                    <canvas id="weeklyProgressChart" style="height: 250px;"></canvas>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-clock" style="color: #4f46e5;"></i> Recent Activity</h3>
+                    <div id="recentActivities">
+                        <!-- Activities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Certificates -->
+            <div class="dashboard-card" style="margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3><i class="fas fa-certificate" style="color: #4f46e5;"></i> Recent Certificates</h3>
+                    <a href="/pages/certificates.html" class="view-all-link" style="color: #4f46e5;">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div id="recentCertificates">
+                    <!-- Certificates will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Continue Learning Section -->
+            <div class="dashboard-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3><i class="fas fa-play-circle" style="color: #4f46e5;"></i> Continue Learning</h3>
+                    <a href="/pages/my-learning.html" class="view-all-link" style="color: #4f46e5;">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div id="continueLearning">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Sample data
+        const weeklyData = [2.5, 3.8, 1.5, 4.2, 3.0, 5.5, 2.0];
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        
+        const recentActivities = [
+            { icon: 'fa-play-circle', text: 'Completed "HTML Fundamentals" lecture', time: '2 hours ago', color: '#10b981' },
+            { icon: 'fa-check-circle', text: 'Submitted CSS Quiz', time: 'Yesterday', color: '#4f46e5' },
+            { icon: 'fa-star', text: 'Earned "Quick Learner" badge', time: '2 days ago', color: '#f59e0b' },
+            { icon: 'fa-certificate', text: 'Earned Web Development Certificate', time: '5 days ago', color: '#8b5cf6' }
+        ];
+        
+        const recentCertificates = [
+            { courseName: 'Web Development Bootcamp', date: 'March 15, 2024', grade: 'A+' },
+            { courseName: 'Digital Marketing Pro', date: 'February 28, 2024', grade: 'A' }
+        ];
+        
+        const continueCourses = [
+            { title: 'Web Development Bootcamp', progress: 65, instructor: 'Amit Sharma' },
+            { title: 'Data Science Mastery', progress: 30, instructor: 'Priya Patel' }
+        ];
+
+        // Initialize weekly progress chart
+        function initProgressChart() {
+            const ctx = document.getElementById('weeklyProgressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Hours Studied',
+                        data: weeklyData,
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 8,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.raw} hours`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Hours'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load recent activities
+        function loadRecentActivities() {
+            const container = document.getElementById('recentActivities');
+            container.innerHTML = recentActivities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: ${activity.color}20; color: ${activity.color}">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>${activity.text}</h4>
+                        <p>${activity.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load recent certificates
+        function loadRecentCertificates() {
+            const container = document.getElementById('recentCertificates');
+            if (recentCertificates.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; text-align: center;">No certificates yet. Complete courses to earn certificates!</p>';
+                return;
+            }
+            
+            container.innerHTML = recentCertificates.map(cert => `
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #10b98120; color: #10b981;">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>${cert.courseName}</h4>
+                        <p>Issued: ${cert.date} • Grade: ${cert.grade}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load continue learning courses
+        function loadContinueLearning() {
+            const container = document.getElementById('continueLearning');
+            container.innerHTML = continueCourses.map(course => `
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #4f46e520; color: #4f46e5;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>${course.title}</h4>
+                        <p>Instructor: ${course.instructor} • ${course.progress}% complete</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div class="progress-bar" style="height: 4px;">
+                                <div class="progress-fill" style="width: ${course.progress}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-small" onclick="continueLearning(${course.title})">Continue</button>
+                </div>
+            `).join('');
+        }
+        
+        // Load dashboard stats
+        function loadDashboardStats() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            document.getElementById('userName').textContent = user?.name?.split(' ')[0] || 'Student';
+            document.getElementById('totalEnrolled').textContent = continueCourses.length;
+            document.getElementById('totalCompleted').textContent = recentCertificates.length;
+            document.getElementById('streakCount').textContent = localStorage.getItem('streak') || 7;
+            document.getElementById('certificateCount').textContent = recentCertificates.length;
+        }
+        
+        function continueLearning(courseTitle) {
+            window.location.href = '/pages/course-player.html';
+        }
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            initProgressChart();
+            loadRecentActivities();
+            loadRecentCertificates();
+            loadContinueLearning();
+            loadDashboardStats();
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

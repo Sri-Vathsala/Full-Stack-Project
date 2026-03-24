@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates - Skill Academy India</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .certificates-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .certificate-count {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .certificate-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .certificate-preview {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .certificate-preview i {
+            font-size: 4rem;
+            color: #f59e0b;
+        }
+        
+        .certificate-preview h3 {
+            margin-top: 1rem;
+            color: #1f2937;
+        }
+        
+        .certificate-details {
+            padding: 1.5rem;
+        }
+        
+        .certificate-details p {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        
+        .certificate-details .course-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        
+        .certificate-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        
+        .certificate-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .share-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #6b7280;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .share-btn:hover {
+            background: #4f46e5;
+            color: white;
+        }
+        
+        .empty-certificates {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        @media (max-width: 768px) {
+            .certificate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Skill<span>Academy</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/courses.html" class="nav-link">Courses</a>
+                <a href="/pages/my-learning.html" class="nav-link">My Learning</a>
+                <a href="/pages/dashboard.html" class="nav-link">Dashboard</a>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile" onclick="toggleDropdown()">
+                        <img src="https://ui-avatars.com/api/?background=4f46e5&color=fff&size=40" alt="Profile" id="profileImage">
+                        <span id="userNameDisplay"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="/pages/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="/pages/my-learning.html"><i class="fas fa-play-circle"></i> My Learning</a>
+                        <a href="/pages/certificates.html"><i class="fas fa-certificate"></i> Certificates</a>
+                        <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="certificates-header">
+        <div class="container">
+            <h1>My Certificates</h1>
+            <p>Showcase your achievements and skills</p>
+            <div class="certificate-count" id="certificateCount">0</div>
+            <p>Certificates Earned</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="certificatesList">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading your certificates...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Sample certificates data
+        const certificates = [
+            {
+                id: 1,
+                courseName: 'Complete Web Development Bootcamp',
+                issueDate: 'March 15, 2024',
+                certificateId: 'SKILL-20240315-0001',
+                grade: 'A+',
+                percentage: 96,
+                instructor: 'Amit Sharma'
+            },
+            {
+                id: 2,
+                courseName: 'Digital Marketing Pro',
+                issueDate: 'February 28, 2024',
+                certificateId: 'SKILL-20240228-0002',
+                grade: 'A',
+                percentage: 88,
+                instructor: 'Rahul Verma'
+            }
+        ];
+
+        function loadCertificates() {
+            const container = document.getElementById('certificatesList');
+            document.getElementById('certificateCount').textContent = certificates.length;
+            
+            if (certificates.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-certificates">
+                        <i class="fas fa-certificate" style="font-size: 4rem; color: #9ca3af; margin-bottom: 1rem;"></i>
+                        <h3>No Certificates Yet</h3>
+                        <p>Complete courses to earn certificates and showcase your skills!</p>
+                        <a href="/pages/courses.html" class="btn btn-primary">Start Learning</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="certificate-grid">
+                    ${certificates.map(cert => `
+                        <div class="certificate-card" onclick="viewCertificate(${cert.id})">
+                            <div class="certificate-preview">
+                                <i class="fas fa-certificate"></i>
+                                <h3>Certificate of Completion</h3>
+                            </div>
+                            <div class="certificate-details">
+                                <div class="course-name">${cert.courseName}</div>
+                                <p><i class="fas fa-user"></i> ${cert.instructor}</p>
+                                <p><i class="fas fa-calendar"></i> Issued: ${cert.issueDate}</p>
+                                <p><i class="fas fa-id-card"></i> ID: ${cert.certificateId}</p>
+                                <span class="certificate-badge">Grade: ${cert.grade} (${cert.percentage}%)</span>
+                                <div class="certificate-actions">
+                                    <button class="btn btn-outline btn-small" onclick="event.stopPropagation(); downloadCertificate(${cert.id})">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="btn btn-outline btn-small" onclick="event.stopPropagation(); shareCertificate(${cert.id})">
+                                        <i class="fas fa-share-alt"></i> Share
+                                    </button>
+                                </div>
+                                <div class="share-buttons">
+                                    <div class="share-btn" onclick="event.stopPropagation(); shareOnLinkedIn('${cert.certificateId}')">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </div>
+                                    <div class="share-btn" onclick="event.stopPropagation(); shareOnTwitter('${cert.certificateId}')">
+                                        <i class="fab fa-twitter"></i>
+                                    </div>
+                                    <div class="share-btn" onclick="event.stopPropagation(); shareOnFacebook('${cert.certificateId}')">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function viewCertificate(certId) {
+            window.open(`/pages/certificate-view.html?id=${certId}`, '_blank');
+        }
+
+        function downloadCertificate(certId) {
+            showNotification('Certificate downloaded successfully!', 'success');
+        }
+
+        function shareCertificate(certId) {
+            showNotification('Share link copied to clipboard!', 'success');
+        }
+
+        function shareOnLinkedIn(certId) {
+            window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}&title=Skill Academy Certificate&summary=I earned a certificate in ${certificates.find(c => c.certificateId === certId)?.courseName}`, '_blank');
+        }
+
+        function shareOnTwitter(certId) {
+            window.open(`https://twitter.com/intent/tweet?text=I earned a certificate in ${certificates.find(c => c.certificateId === certId)?.courseName} from Skill Academy!&url=${encodeURIComponent(window.location.href)}`, '_blank');
+        }
+
+        function shareOnFacebook(certId) {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCertificates();
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>
